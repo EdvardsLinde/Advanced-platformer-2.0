@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Codenames</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="landing">
+  <main class="landing-card">
+    <h1>Codenames</h1>
+    <p class="tagline">A digital, online-multiplayer version of the word game.</p>
+
+    {% if error %}
+      <p class="error-banner">{{ error }}</p>
+    {% endif %}
+
+    <div class="landing-forms">
+      <form action="{{ url_for('create_room') }}" method="post" class="landing-form">
+        <h2>Start a new room</h2>
+        <label>Your name
+          <input type="text" name="name" maxlength="20" required autocomplete="off">
+        </label>
+        <button type="submit" class="btn btn-primary">Create Room</button>
+      </form>
+
+      <form action="{{ url_for('join_room_route') }}" method="post" class="landing-form">
+        <h2>Join a room</h2>
+        <label>Your name
+          <input type="text" name="name" maxlength="20" required autocomplete="off">
+        </label>
+        <label>Room code
+          <input type="text" name="code" maxlength="4" required autocomplete="off" style="text-transform:uppercase">
+        </label>
+        <button type="submit" class="btn btn-secondary">Join Room</button>
+      </form>
+    </div>
+
+    <ul class="rules-summary">
+      <li>2 teams (red &amp; blue). Each team needs one spymaster and at least one operative.</li>
+      <li>The spymaster gives a one-word clue and a number linking that many words on the board.</li>
+      <li>Operatives click cards to guess. Find your team's words first &mdash; but avoid the assassin!</li>
+    </ul>
+  </main>
+</body>
+</html>

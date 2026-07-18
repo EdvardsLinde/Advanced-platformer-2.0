@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Codenames &mdash; Room {{ code }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="room">
+  <div id="room-data" data-code="{{ code }}" data-name="{{ name }}"></div>
+
+  <header class="topbar">
+    <div class="room-code">Room <strong>{{ code }}</strong></div>
+    <div id="turn-indicator" class="turn-indicator"></div>
+    <div id="timer" class="timer"></div>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <section class="panel team-panel">
+        <h2>Blue Team <span id="blue-remaining" class="remaining-badge blue"></span></h2>
+        <ul id="blue-players" class="player-list"></ul>
+        <div class="team-actions">
+          <button class="btn btn-blue" data-action="join-team" data-team="blue">Join Blue</button>
+          <button class="btn btn-role" data-action="join-role" data-role="spymaster">Spymaster</button>
+          <button class="btn btn-role" data-action="join-role" data-role="operative">Operative</button>
+        </div>
+      </section>
+
+      <section class="panel team-panel">
+        <h2>Red Team <span id="red-remaining" class="remaining-badge red"></span></h2>
+        <ul id="red-players" class="player-list"></ul>
+        <div class="team-actions">
+          <button class="btn btn-red" data-action="join-team" data-team="red">Join Red</button>
+        </div>
+      </section>
+
+      <section class="panel" id="lobby-controls">
+        <button id="start-game-btn" class="btn btn-primary" disabled>Start Game</button>
+        <p id="lobby-hint" class="hint"></p>
+      </section>
+
+      <section class="panel log-panel">
+        <h2>Game Log</h2>
+        <ul id="log-list" class="log-list"></ul>
+      </section>
+    </aside>
+
+    <section class="main-area">
+      <div id="win-banner" class="win-banner hidden">
+        <div class="win-banner-inner">
+          <h2 id="win-message"></h2>
+          <button id="restart-btn" class="btn btn-primary">New Game</button>
+        </div>
+      </div>
+
+      <div id="clue-area" class="clue-area"></div>
+
+      <div id="board" class="board"></div>
+
+      <div id="guess-controls" class="guess-controls hidden">
+        <button id="end-turn-btn" class="btn btn-secondary">End Turn</button>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="{{ url_for('static', filename='js/socket.io.min.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
